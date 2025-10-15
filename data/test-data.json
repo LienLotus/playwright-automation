@@ -1,0 +1,32 @@
+{
+    "users": [
+        {
+            "name": "valid_user",
+            "username": "Admin",
+            "password": "admin123"
+        },
+        {
+            "name": "invalid_password",
+            "username": "Admin",
+            "password": "wrongpass"
+        },
+        {
+            "name": "invalid_username",
+            "username": "wrongname",
+            "password": "admin123"
+        },
+        {
+            "name": "empty_username",
+            "username": "",
+            "password": "admin123"
+        },
+        {
+            "name": "empty_password",
+            "username": "Admin",
+            "password": ""
+        }
+    ],
+    "performance": {
+        "loginPageLoadThresholdMs": 3000
+    }
+}
