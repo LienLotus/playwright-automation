@@ -8,7 +8,7 @@ It demonstrates a modular and scalable testing setup for the [OrangeHRM Demo Sit
 ## 🚀 Framework Overview
 
 This framework automates key UI, API, and performance test cases for **Login** and **Search** features.  
-It’s designed to support cross-browser execution, CI/CD integration, and reusable test data.
+It’s designed to support cross-browser execution, CI/CD integration, reusable test data, and secure environment variable usage.
 
 ---
 
@@ -60,7 +60,8 @@ PLAYWRIGHT-QACHALLENGE/
 ✅ **Test data from external JSON** — Credentials and inputs separated from logic  
 ✅ **Comprehensive reporting** — Playwright HTML report  
 ✅ **CI/CD ready** — Configurable via GitHub Actions, Jenkins, or GitLab  
-✅ **Supports UI, API, regression, and performance test types**
+✅ **Supports UI, API, regression, and performance test types**  
+✅ **Secure configuration** — Environment variables for URL and credentials
 
 ---
 
@@ -73,46 +74,55 @@ Before running the project, ensure you have:
 - Git
 
 Install all dependencies:
-
 ```bash
 npm install
 ```
 
 Install browsers:
-
 ```bash
 npx playwright install
 ```
 
 ---
 
-## 📄 Test Data Configuration
+## 📄 Test Data & Environment Configuration
 
-Test data is stored in `/data/test-data.json`.  
-Each test retrieves user credentials dynamically:
-
+### 🔹 Test Data File
+Stored in `/data/test-data.json` — used for demo and static data:
 ```json
 {
   "users": [
-    {
-      "name": "admin",
-      "username": "Admin",
-      "password": "admin123"
-    },
-    {
-      "name": "user1",
-      "username": "User1",
-      "password": "password1"
-    }
+    { "name": "admin", "username": "Admin", "password": "admin123" },
+    { "name": "user1", "username": "User1", "password": "password1" }
   ]
 }
 ```
 
-You can access a user in your tests via:
+Access in tests:
 ```ts
 import { getUserByName } from '../src/utils/testData';
 const admin = getUserByName('admin');
 ```
+
+### 🔹 Environment Variables
+Sensitive data (like credentials) are managed securely via **.env** (local) or **GitHub Secrets** (CI/CD).
+
+#### .env (for local development)
+```
+BASE_URL=https://opensource-demo.orangehrmlive.com
+USERNAME=Admin
+PASSWORD=admin123
+```
+
+#### GitHub Actions Secrets (for CI/CD)
+Go to **Settings → Secrets → Actions** in your repo, then add:
+```
+BASE_URL: ${{ secrets.BASE_URL }}
+USERNAME: ${{ secrets.USERNAME }}
+PASSWORD: ${{ secrets.PASSWORD }}
+```
+
+These will be injected automatically into your workflow.
 
 ---
 
@@ -129,23 +139,17 @@ or headless mode:
 npx playwright test tests/login.spec.ts
 ```
 
----
-
 ### 2️⃣ Run Search Tests
 Runs UI tests for Sidebar Menu Search:
 ```bash
 npx playwright test tests/search.spec.ts --project=chrome --headed --reporter=html
 ```
 
----
-
 ### 3️⃣ Run All Tests
 Execute the entire suite (UI, API, Performance):
 ```bash
 npx playwright test tests
 ```
-
----
 
 ### 4️⃣ Generate and View Reports
 View the Playwright HTML report:
@@ -155,13 +159,23 @@ npx playwright show-report
 
 ---
 
-## 🧰 CI/CD Integration
+## ☁️ GitHub Actions Integration
 
-The framework includes `.github/workflows` templates for GitHub Actions.  
-You can easily adapt the configuration for **Jenkins** or **GitLab CI** by:
-- Installing Node.js and Playwright in your pipeline
-- Running `npm ci && npx playwright test`
-- Publishing HTML reports as build artifacts
+This project supports automated execution on GitHub Actions.  
+The `.github/workflows/playwright.yml` file is configured to:
+
+- Install dependencies
+- Run tests
+- Generate and upload HTML reports
+- Use GitHub Secrets for secure environment configuration
+
+Example environment configuration block in workflow:
+```yaml
+env:
+  BASE_URL: ${{ secrets.BASE_URL }}
+  USERNAME: ${{ secrets.USERNAME }}
+  PASSWORD: ${{ secrets.PASSWORD }}
+```
 
 ---
 
